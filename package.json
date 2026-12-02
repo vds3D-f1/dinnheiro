@@ -1,0 +1,43 @@
+{
+  "name": "adview-adflow-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ecossistema ADVIEW (Site Publico) + ADFLOW (Painel SaaS) + 100 Agentes Operacionais + PostgreSQL",
+  "scripts": {
+    "dev:api": "PROCESS_ROLE=api tsx watch server.ts",
+    "dev:worker": "PROCESS_ROLE=worker tsx watch server.ts",
+    "dev:all": "PROCESS_ROLE=all tsx watch server.ts",
+    "dev:adview": "VITE_SITE_MODE=adview vite --port 5173",
+    "dev:adflow": "VITE_SITE_MODE=adflow vite --port 5174",
+    "build:adview": "VITE_SITE_MODE=adview vite build --outDir dist/adview",
+    "build:adflow": "VITE_SITE_MODE=adflow vite build --outDir dist/adflow",
+    "build": "npm run build:adview && npm run build:adflow",
+    "start:api": "PROCESS_ROLE=api tsx server.ts",
+    "start:worker": "PROCESS_ROLE=worker tsx server.ts",
+    "start": "PROCESS_ROLE=all tsx server.ts",
+    "db:init": "tsx server.ts --init-db",
+    "typecheck": "tsc --noEmit --jsx react --moduleResolution bundler --target ES2022 --module ESNext --esModuleInterop --skipLibCheck --strict main.tsx App.tsx server.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "helmet": "^8.0.0",
+    "lucide-react": "^0.460.0",
+    "pg": "^8.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
